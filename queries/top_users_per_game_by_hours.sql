@@ -1,0 +1,6 @@
+-- this query ranks users by their hours played for each game and selects the top 3 users within each game based on hours played.
+
+with table1 as (select * from games order by user_reviews desc limit 100),
+table2 as (select r.app_id,r.user_id,r.hours,t1.title,t1.user_reviews,
+row_number() over(partition by r.app_id order by r.hours desc) as user_rank from Recommendations r join table1 t1 on r.app_id = t1.app_id)
+select * from table2 where user_rank<=3;
