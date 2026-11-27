@@ -24,7 +24,7 @@ def normalize(df):
 with closing(sqlite3.connect("steam.db")) as lite:
     for pg_path in sorted(glob.glob("queries/postgres/*.sql")):
         name = os.path.basename(pg_path)
-        lite_df = pd.read_sql_query(open(f"queries/{name}", encoding="utf-8").read(), lite)
+        lite_df = pd.read_sql_query(open(f"queries/sqlite/{name}", encoding="utf-8").read(), lite)
         pg_df = pd.read_sql_query(text(open(pg_path, encoding="utf-8").read()), pg)
         if lite_df.shape != pg_df.shape:
             print(f"DIFF shape {name}: sqlite {lite_df.shape} vs postgres {pg_df.shape}")

@@ -6,7 +6,7 @@ import pandas as pd
 import sqlite3
 
 
-query = open("queries/most_helpful_games.sql", encoding="utf-8").read()
+query = open("queries/sqlite/most_helpful_games.sql", encoding="utf-8").read()
 
 with closing(sqlite3.connect("steam.db")) as connection:
     results = pd.read_sql_query(query, connection)
