@@ -1,3 +1,5 @@
+-- PostgreSQL version: identical to the SQLite version.
+
 -- Standout query: helpful-vote ratio per game, ranked overall and within rating category.
 --
 -- Question: Which games receive the most helpful votes per sampled review,
@@ -9,14 +11,16 @@
 --   3. rank() overall by helpful_ratio, and rank() partitioned by rating category.
 --
 -- Notes:
---   * sampled_reviews = COUNT(*) over the 2% review sample. Games.user_reviews is the
+--   * sampled_reviews = COUNT(*) over the 2 percent review sample. Games.user_reviews is the
 --     full Steam count and is not comparable to helpful votes summed over the sample.
 --   * Threshold of 50: lower thresholds give unstable rankings (top-20 overlap of
 --     4, 12 and 2 across the 10/30/50 comparisons).
---   * Result: 2,087 games qualify; 17 of the top 50 are rated Mixed (34% vs 8.9% overall).
---   * Caveat: one Call of Duty: Modern Warfare Remastered (2017) review holds 91% of that
+--   * Result: 2,087 games qualify; 17 of the top 50 are rated Mixed (34 percent), vs 8.9 percent of
+--     all qualifying games (8.3 percent of the 2,037 outside the top 50).
+--   * Caveat: one Call of Duty: Modern Warfare Remastered (2017) review holds 91 percent of that
 --     game's helpful votes (9,589 of 10,557), which puts it at rank 1.
---   * Caveat: all counts come from a 2% sample; rankings may shift with a different sample.
+--   * Caveat: all counts come from a 2 percent sample; rankings may shift with a different sample.
+
 
 with table1 as (select g.*,sum(r.helpful) as helpful_count,count(*) as sampled_reviews from Recommendations r join Games g 
 on r.app_id = g.app_id group by g.app_id), table2 as (select *, (helpful_count*1.0)/(sampled_reviews*1.0) as helpful_ratio from table1 where 

@@ -13,7 +13,8 @@
 --     full Steam count and is not comparable to helpful votes summed over the sample.
 --   * Threshold of 50: lower thresholds give unstable rankings (top-20 overlap of
 --     4, 12 and 2 across the 10/30/50 comparisons).
---   * Result: 2,087 games qualify; 17 of the top 50 are rated Mixed (34% vs 8.9% overall).
+--   * Result: 2,087 games qualify; 17 of the top 50 are rated Mixed (34%), vs 8.9% of
+--     all qualifying games (8.3% of the 2,037 outside the top 50).
 --   * Caveat: one Call of Duty: Modern Warfare Remastered (2017) review holds 91% of that
 --     game's helpful votes (9,589 of 10,557), which puts it at rank 1.
 --   * Caveat: all counts come from a 2% sample; rankings may shift with a different sample.

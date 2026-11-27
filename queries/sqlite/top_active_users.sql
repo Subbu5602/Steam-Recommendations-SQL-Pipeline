@@ -1,5 +1,5 @@
--- This query retrieves the top 30 most active users based on the number of reviews they have written, along with their purchased products and the games they reviewed.
-
+-- Top 30 users by total review count (Users.reviews, full Steam count), with their
+-- purchased products and every sampled review they wrote (game, hours, rating).
 with top_active_users as 
 (select user_id, products from users order by reviews desc,user_id limit 30) 
 select t.user_id,t.products as 'Products Bought', r.app_id,r.hours,g.title,

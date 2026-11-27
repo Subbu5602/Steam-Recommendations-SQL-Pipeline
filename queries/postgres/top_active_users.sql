@@ -1,4 +1,7 @@
--- This query retrieves the top 30 most active users based on the number of reviews they have written, along with their purchased products and the games they reviewed.
+-- PostgreSQL version: the alias "Products Bought" is double-quoted; single quotes denote strings in Postgres.
+
+-- Top 30 users by total review count (Users.reviews, full Steam count), with their
+-- purchased products and every sampled review they wrote (game, hours, rating).
 
 with top_active_users as 
 (select user_id, products from users order by reviews desc,user_id limit 30) 

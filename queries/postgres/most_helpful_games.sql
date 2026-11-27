@@ -1,3 +1,5 @@
+-- PostgreSQL version: identical to the SQLite version.
+
 -- This query retrieves the top 40 games with the highest number of helpful recommendations.
 
 with helpful_total as (select app_id,sum(helpful) as helpful_count
